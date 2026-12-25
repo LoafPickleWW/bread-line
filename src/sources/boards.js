@@ -2,6 +2,7 @@
 // Each returns normalized jobs with the same shape as the ATS feeds.
 import { getJson, getText, htmlToText, decodeEntities } from '../http.js';
 import { linkedin } from './linkedin.js';
+import { thejobsapi } from './thejobsapi.js';
 import { profile } from '../profile.js';
 
 export async function remotive() {
@@ -106,8 +107,9 @@ export async function hackernews() {
     });
 }
 
-export const ALL_BOARDS = { remotive, remoteok, cryptojobslist, hackernews, linkedin };
-// The ones this profile pulls (profile.json "boards"); all of them when it doesn't say.
-export const BOARDS = Object.fromEntries(
-  Object.entries(ALL_BOARDS).filter(([name]) => !profile.boards || profile.boards.includes(name))
-);
+const defaults = { remotive, remoteok, cryptojobslist, hackernews, linkedin };
+export const ALL_BOARDS = { ...defaults, thejobsapi: () => thejobsapi(profile.thejobsapiMode) };
+// Profiles without a board list keep the original set.
+export const BOARDS = profile.boards
+  ? Object.fromEntries(Object.entries(ALL_BOARDS).filter(([name]) => profile.boards.includes(name)))
+  : defaults;

@@ -45,7 +45,7 @@ Prefer to start it yourself? `cd bread-line`, open `claude` or `codex`, and say 
 Setup and the daily run do only this:
 
 - **Runs:** `npm create bread-line@<version>` once to make your folder (it downloads this project's engine, `@loafpickleww/bread-line`, from npm), then `npm run` steps and `node` in that folder. With your approval it creates one scheduled task for the weekday run, and with Claude Code it publishes your private tracker page.
-- **Reads:** public job postings over HTTPS from Greenhouse, Lever, Ashby, Remotive, Remote OK, CryptoJobsList and Hacker News. Those requests name a company or a board; they never carry your resume or profile. Optionally, with Claude Code, LinkedIn alert emails in a Gmail inbox you choose, read-only.
+- **Reads:** public job postings over HTTPS from Greenhouse, Lever, Ashby, Remotive, Remote OK, CryptoJobsList and Hacker News, plus optional US remote listings from The Jobs API. Those requests name a company or a board; they never carry your resume or profile. Optionally, with Claude Code, LinkedIn alert emails in a Gmail inbox you choose, read-only.
 - **Stores:** your profile, watchlist, resume path and job history in your Bread Line folder, and (Claude Code) your jobs, notes and resume text in your own private claude.ai page.
 - **Sends:** nothing to LoafPickle or anyone else. There is no telemetry, no account and no server. Your resume is read only by your own coding agent. See the [privacy page](https://jobs.loafpickle.com/privacy.html).
 
@@ -78,6 +78,21 @@ bread-line/
 ```
 
 `.gitignore` keeps every profile except the template out of git. Bread Line has no account and no server: it only reads public job boards, and it never applies for jobs or messages anyone.
+
+### Optional US remote jobs
+
+**Try with free sample jobs.** Append `"thejobsapi"` to the `boards` list in
+your profile's `profile.json`. The [Jobs API](https://thejobsapi.com/) returns
+the remote subset of 500 shared US jobs refreshed daily at midnight UTC.
+No login or key is needed. Try `npm run radar:dry -- --profile sam` with your
+profile name. A small sample may have no jobs matching your filters.
+
+**Connect your account.** Set `"thejobsapiMode": "account"` in the same profile
+and provide `THEJOBSAPI_KEY` in the environment running the radar. Each run
+requests one page of up to 100 remote US roles and counts toward your quota.
+Remove the mode to return to the preview, even if the key is still set.
+The board receives no resume, watchlist or role preferences.
+
 
 ## Commands
 
