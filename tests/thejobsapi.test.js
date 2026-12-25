@@ -45,3 +45,16 @@ test('the radar can report failed sources without logging the response', async (
   fetch.mock.mockImplementation(async () => Response.json({ jobs: {} }));
   await assert.rejects(thejobsapi(), /Invalid jobs response/);
 });
+
+test('weekly pay with only a ceiling keeps its period and annualizes once', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    jobs: [{ ...job, salary: { min: 0, max: 1500, period: 'WEEK', currency: 'USD' } }],
+  }));
+  const [role] = await thejobsapi();
+  assert.deepEqual(role.salary, { min: null, max: 1500, interval: 'week', currency: 'USD' });
+  const saved = process.env;
+  process.env = { ...saved, BREADLINE_PROFILE: '_template', BREADLINE_HOME: '' };
+  t.after(() => { process.env = saved; });
+  const { salaryRange } = await import('../src/filter.js');
+  assert.deepEqual(salaryRange(role), { min: null, max: 78000 });
+});

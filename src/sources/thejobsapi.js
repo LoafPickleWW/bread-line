@@ -33,7 +33,7 @@ export async function thejobsapi(mode = 'preview') {
     const labels = locations.filter((l) => l?.country === 'US' && typeof l.label === 'string').map((l) => l.label);
     const s = job.salary;
     const interval = typeof s?.period === 'string' && s.period.toLowerCase();
-    const hasPay = s?.currency === 'USD' && Number.isFinite(s.max) && ['year', 'month', 'hour'].includes(interval);
+    const hasPay = s?.currency === 'USD' && Number.isFinite(s.max) && s.max > 0 && ['year', 'month', 'week', 'hour'].includes(interval);
     return [{
       id: `thejobsapi:${job.id}`,
       sourceId: String(job.id),
@@ -45,7 +45,7 @@ export async function thejobsapi(mode = 'preview') {
       workplace: 'remote',
       url: link.href,
       postedAt: job.posted_at,
-      salary: hasPay ? { min: Number.isFinite(s.min) ? s.min : null, max: s.max, currency: 'USD', interval } : null,
+      salary: hasPay ? { min: Number.isFinite(s.min) && s.min > 0 ? s.min : null, max: s.max, currency: 'USD', interval } : null,
       description: typeof job.description_text === 'string' ? job.description_text : '',
     }];
   });

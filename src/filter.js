@@ -69,6 +69,7 @@ export function formatSalary(range) {
 function annualize(n, interval = '') {
   if (n == null) return null;
   if (/hour/i.test(interval)) return n * 2080;
+  if (/^week$/i.test(interval)) return n * 52;
   if (/month/i.test(interval)) return n * 12;
   return n;
 }
